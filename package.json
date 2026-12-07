@@ -1,7 +1,7 @@
 {
   "name": "dsh-tiaforge",
-  "version": "0.9.6",
-  "description": "DSH 博途插件：在 DeepSeek Harness 里接西门子 TIA Portal —— 文档检索、梯形图生成与渲染、PLC 云仿真、本机网关（TiaLink）。带本地配置页（npx dsh-tiaforge-setup）：改 Key/URL 不用重启。",
+  "version": "0.9.7",
+  "description": "DSH plugin for Siemens TIA Portal (V17-V21): one plugin + the local TiaLink gateway gives 48 tools for reading and writing a live project, a project knowledge graph, ladder generation and cloud simulation. Read-only without a licence; no Openness server binary, no config files, no terminal. 中文：DSH 博途插件，装一个插件 + 本机 TiaLink 网关即得 48 项工具；未授权只读。",
   "type": "module",
   "main": "index.js",
   "files": [
@@ -23,7 +23,10 @@
   "keywords": [
     "dsh-plugin",
     "dsh",
+    "deepseek-harness",
     "tia-portal",
+    "tia-portal-openness",
+    "openness",
     "siemens",
     "plc",
     "scl",

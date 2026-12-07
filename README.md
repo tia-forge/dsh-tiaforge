@@ -1,7 +1,71 @@
-# dsh-tiaforge —— DeepSeek Harness 插件
+# dsh-tiaforge —— DSH 插件：在 DeepSeek Harness 里操作西门子 TIA Portal
 
-把 TIA Forge 的**五个工具技能 + 一个学习教练**和**五个 MCP 端点**打成**一个组合包（bundle）**：
-装一次，DSH 里就有「查文档 → 生成梯形图 → 看图核对 → 跑仿真 → 操作真实工程」这条链。
+**DSH 插件（plugin）形态的博途接入方案**，支持博途 V17 / V18 / V19 / V20 / V21。
+装一次，DSH 里就能读块、建 FB/FC/DB、写 SCL、编译、下载到仿真、再读回核对。
+
+连接只有两段：**DSH ← 本插件 → TiaLink 网关 ← 博途**。网关与博途同机，是一个安装包 ——
+**不用自己去找、去编译 Openness MCP Server，也不用在配置里写 exe 路径**；插件里端点已经是
+`http://127.0.0.1:8080/mcp`，装上网关、把地址说给模型就通了。
+
+> 第三方插件，汇智网（hubwiz.com）出品，**不是 DeepSeek 官方**。这里的 `dsh` 指 DeepSeek Harness，
+> 不是 Linux 的分布式 shell，也不是德语考试。
+
+**不改配置文件、不敲命令**：装完把网关地址在对话里说一句，它自己写配置、自己去连，
+把工程名和设备数报回来。
+
+## 免费能到什么程度
+
+**未授权时只读，不需要任何许可文件**：连上就能读工程树、读块源码与接口、读硬件组态、读变量表、做编译诊断。
+建块、改程序、改组态、编译、下载这些写操作才需要[许可](https://tia.hubwiz.com/tia-link?utm_source=npm&utm_medium=readme&utm_campaign=dsh-tiaforge)。
+
+四个云端服务（文档检索、云仿真、LadDoc、梯形图渲染）各有 **100 次免费额度**，微信扫码即领。
+
+## 装了哪些工具（48 项，按活分组）
+
+**读工程与项目**（21）
+`tialink_health` `tialink_devices` `tialink_model` `tialink_languages` `tialink_list` `tialink_tree`
+`tialink_meta` `tialink_interface` `tialink_export` `tialink_export_all` `tialink_hardware`
+`tialink_hardware_meta` `tialink_hardware_slots` `tialink_hardware_catalog` `tialink_hardware_search`
+`tialink_hardware_attributes` `tialink_networks` `tialink_device` `tialink_drive` `tialink_technology` `tialink_technology_parameters`
+
+**项目知识图谱**（10）
+`tialink_context_status` `tialink_context_index` `tialink_context_summary` `tialink_context_search`
+`tialink_context_node` `tialink_context_edges` `tialink_context_block` `tialink_context_unresolved`
+`tialink_context_impact` `tialink_context_clear`
+
+**梯形图规范**（3）
+`tialink_lad_spec` `tialink_lad_catalog` `tialink_lad_examples`
+
+**写与变更**（11）
+`tialink_import` `tialink_compile` `tialink_save` `tialink_delete` `tialink_hardware_plug`
+`tialink_hardware_delete` `tialink_device_group` `tialink_network_edit` `tialink_hmi_screen`
+`tialink_technology_write` `tialink_project`
+
+**仿真读写**（2）
+`tialink_sim_read` `tialink_sim_write`
+
+**通用请求**（1）
+`tialink_request`
+
+> 数字来自 TiaLink 1.7.0 的 `tools/list` 实测（`distribution/mcp-registry-tialink/tools-list-raw-1.7.0.json`）。
+> 加上云端 5 个（文档检索 `get_docs`、云仿真 3、LadDoc 1），插件侧可见约 53 项。
+
+## 写操作怎么保证不写坏
+
+1. **先预演**：改动前先看要发生什么，确认目标、槽位、块名、成员名
+2. **编译诊断**：编译错误列表拿回来再决定（`tialink_compile`）
+3. **读回核对**：写入后读回块接口与硬件树，确认与预期一致
+4. **可回滚**：改动前先导出块（`tialink_export`）作为回滚点；改动由你决定是否保存（`tialink_save`）
+
+## 版本矩阵
+
+| 博途版本 | 包目录 | TiaLink 版本要求 |
+|---|---|---|
+| V17 / V18 | `v17-v18/` | 1.6.0+ |
+| V19 / V20 | `v19-v20/` | — |
+| V21 | `v21/` | 1.5.0+ |
+
+**三个目录不可互换**（程序集版本不同），按本机博途版本跑对应目录的 `TiaLink.exe`。
 
 **三步装好**
 
@@ -9,7 +73,7 @@
 |:--:|---|---|
 | **1** | 装包：DSH 左上角【插件】→ 输入 `dsh-tiaforge` → 安装 → **完全退出并重开** DSH | 命令行等价：`dsh plugin --profile web add dsh-tiaforge` |
 | **2** | 配 Key（四个云端服务，微信扫码，各 **100 次免费**）：`npx dsh-tiaforge-setup` | 浏览器里填 URL/Key → 保存，**约 25 秒生效、不用重启** |
-| **3** | 验通：模型侧能看到六个技能 + 已配好 Key 的服务 | 要操作**真实工程**得另装 [TiaLink 博途 MCP 网关](https://tia.hubwiz.com/tia-link?utm_source=npm&utm_medium=readme&utm_campaign=dsh-tiaforge)（Windows + 博途 V17–V21，¥99/月） |
+| **3** | 验通：问它「你现在能调用哪些工具？列出来，一共多少项」，应当是 **48 项**（TiaLink 侧） | 要操作**真实工程**再装 [TiaLink 博途 MCP 网关](https://tia.hubwiz.com/tia-link?utm_source=npm&utm_medium=readme&utm_campaign=dsh-tiaforge)（Windows + 博途 V17–V21）|
 
 > **汇智网（hubwiz.com）出品。** 装完看不到工具不是坏了：五个端点里有四个要 API Key，没配不报错、不发请求，只是对应工具不出现。
 
@@ -35,7 +99,7 @@
 dsh plugin --profile web add dsh-tiaforge
 
 # 从 GitHub（本仓库的 dsh-plugin 目录）
-dsh plugin --profile web add github:tia-forge/tiaforge-plugins#path:dsh-plugin
+dsh plugin --profile web add github:tia-forge/dsh-tiaforge
 ```
 
 装完重启 `dsh web`，并强刷浏览器。**之后改 Key / URL 都不再需要重启。**
