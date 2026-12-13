@@ -1,7 +1,7 @@
 {
   "name": "dsh-tiaforge",
-  "version": "0.9.10",
-  "description": "DSH plugin for Siemens TIA Portal (V17-V21): one plugin + the local TiaLink gateway gives 48 tools for reading and writing a live project, a project knowledge graph, ladder generation and cloud simulation. Read-only without a licence; no Openness server binary, no config files, no terminal. 中文：DSH 博途插件，装一个插件 + 本机 TiaLink 网关即得 48 项工具；未授权只读。",
+  "version": "0.9.11",
+  "description": "DSH 博途插件：一个插件 + 本机网关，48 项工具读写真实博途工程（TIA Portal V17–V21），未授权时只读、不用自己编译 Openness server。DSH plugin for Siemens TIA Portal: 48 tools on a live project, read-only without a licence.",
   "type": "module",
   "main": "index.js",
   "files": [
@@ -21,6 +21,7 @@
     "test": "node --test test/patch.test.mjs test/credentials-file.test.mjs test/keys.test.mjs test/setup-tools.test.mjs test/gateway-patch.test.mjs test/wording.test.mjs test/doc-lint.test.mjs"
   },
   "keywords": [
+    "博途",
     "dsh-plugin",
     "dsh",
     "deepseek-harness",
