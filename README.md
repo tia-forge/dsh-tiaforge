@@ -1,7 +1,7 @@
-# dsh-tiaforge —— DSH 插件：在 DeepSeek Harness 里操作西门子 TIA Portal
+# dsh-tiaforge —— DSH 博途插件：在 DeepSeek Harness 里操作西门子博途（TIA Portal）
 
-**DSH 插件（plugin）形态的博途接入方案**，支持博途 V17 / V18 / V19 / V20 / V21。
-装一次，DSH 里就能读块、建 FB/FC/DB、写 SCL、编译、下载到仿真、再读回核对。
+**DSH 博途插件（dsh-tiaforge）**：装一次，DSH 里就能读块、建 FB/FC/DB、写 SCL、编译、下载到仿真、再读回核对。
+支持博途 V17 / V18 / V19 / V20 / V21；一个插件 + 本机网关，**未授权时只读**，不用自己编译 Openness server。
 
 连接只有两段：**DSH ← 本插件 → TiaLink 网关 ← 博途**。网关与博途同机，是一个安装包 ——
 **不用自己去找、去编译 Openness MCP Server，也不用在配置里写 exe 路径**；插件里端点已经是
