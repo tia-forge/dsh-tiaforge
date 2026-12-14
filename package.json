@@ -1,7 +1,7 @@
 {
   "name": "dsh-tiaforge",
-  "version": "0.9.12",
-  "description": "DSH 博途插件：把 DSH 和博途连接起来——自带本机网关并注册 48 个工具，读写真实博途工程（TIA Portal V17–V21），未授权时只读，不用自己编译 Openness server。",
+  "version": "0.9.13",
+  "description": "DSH 博途插件：把 DSH 和西门子博途（TIA Portal）连接起来——自带本机网关并注册 48 个工具，读写真实工程、写 SCL 与梯形图（V17–V21），未授权时只读，不用自己编译 Openness server。",
   "type": "module",
   "main": "index.js",
   "files": [

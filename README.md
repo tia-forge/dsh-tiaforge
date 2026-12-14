@@ -1,11 +1,14 @@
-# dsh-tiaforge —— DSH 博途插件：把 DSH 和博途连接起来
+# dsh-tiaforge —— DSH 博途插件：把 DSH 和西门子博途连接起来
 
-**DSH 博途插件（dsh-tiaforge）**：把 DSH 和博途连接起来 —— 装一次，DSH 里就能读块、建 FB/FC/DB、写 SCL、编译、下载到仿真、再读回核对。
+**DSH 博途插件（dsh-tiaforge）**：把 DSH 和西门子博途（TIA Portal）连接起来 —— 装一次，DSH 里就能读块、建 FB/FC/DB、写 SCL 和梯形图、编译、下载到仿真、再读回核对。
 支持博途 V17 / V18 / V19 / V20 / V21；一个插件 + 本机网关，**未授权时只读**，不用自己编译 Openness server。
 
 连接只有两段：**DSH ← 本插件 → TiaLink 网关 ← 博途**。网关与博途同机，是一个安装包 ——
 **不用自己去找、去编译 Openness MCP Server，也不用在配置里写 exe 路径**；插件里端点已经是
 `http://127.0.0.1:8080/mcp`，装上网关、把地址说给模型就通了。
+
+如果你已经在用社区的后端（比如 `bulaofen0036-coder/TIA_Portal_Openness_MCP`），可以继续用；
+本插件跟它的区别是：**你不需要那个后端**，网关（TiaLink）跟插件一起装。
 
 > 第三方插件，汇智网（hubwiz.com）出品，**不是 DeepSeek 官方**。这里的 `dsh` 指 DeepSeek Harness，
 > 不是 Linux 的分布式 shell，也不是德语考试。
