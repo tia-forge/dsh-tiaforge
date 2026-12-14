@@ -23,6 +23,10 @@ If you already run a community Openness backend (for example
 `bulaofen0036-coder/TIA_Portal_Openness_MCP`), keep using it — the difference here is that you do not need
 one: the gateway and the plugin are installed together.
 
+**How a program gets into TIA Portal:** not by pasting code into the editor and not by dragging a file in.
+Blocks go in as **SimaticML (XML)** through `tialink_import` over Openness (`tialink_export` takes them back
+out) — SCL, LAD, FBD and STL all use that path. Then compile, then read the block interface back to check it.
+
 ## Free read-only, licence for writes
 
 - **Without a licence: read-only.** Connect, browse the project tree, read block source and interfaces,
@@ -42,6 +46,15 @@ Or from the DSH plugin panel: search `dsh-tiaforge` → install → fully quit a
 48 tools are registered on the plugin side — 21 for reading a project, 10 for the project knowledge graph,
 3 for ladder specs, 11 for writes and changes, 2 for simulation, 1 generic passthrough. The full list, with
 usage notes, is in the Chinese [README.md](README.md#装了哪些工具48-项按活分组).
+
+## Do I need to know PLC programming?
+
+You do not need to write code, but you need to be able to read a compile result. Generating a program that
+compiles is not the same as generating one that is correct, so the workflow is built around verification:
+compile diagnostics, read the block back, run it in the cloud simulator (executed per scan cycle), and export
+a rollback point before touching anything. Saving is your decision. Writes need a licence; reading does not.
+
+The part that still needs a human is the last one: whether the logic is right for that machine.
 
 ## Requirements
 
